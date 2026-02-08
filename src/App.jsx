@@ -1,7 +1,9 @@
+import Home from "./components/home/Home"
+
 const App = () => {
   return (
     <div>
-      <h1 className="underline font-black text-4xl">Hello World!</h1>
+      <Home />
     </div>
   )
 }
