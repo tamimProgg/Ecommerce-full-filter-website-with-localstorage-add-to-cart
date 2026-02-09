@@ -8,7 +8,7 @@ const Cart = ({activePanel, handleClosePanel, cart}) => {
             <h3 className="text-3xl text-center font-bold text-zinc-800">Your Cart</h3>
         </div>
         {/* Card Items */}
-         <div className='flex-1 flex flex-col gap-3'>
+         <div className='flex-1 flex flex-col gap-3 overflow-y-auto scroll'>
             {
             cart.map((product,index) => (
                 <div>
@@ -29,7 +29,14 @@ const Cart = ({activePanel, handleClosePanel, cart}) => {
                     </div>
                     <div className='flex justify-between py-4'>
                         <div>
-                            <span>{product.price}</span>
+                            <div className={`${product.onSale ? '' : ''} `}>
+                        {
+                            product.onSale && (
+                                <span className="text-gray-600 font-semibold text-lg line-through mr-3">${product.oldPrice.toFixed(2)}</span>
+                            )
+                        }
+                        <span className="text-red-600 font-semibold text-lg">${product.price.toFixed(2)}</span>
+                    </div>
                             </div>
                             <div className='flex items-center gap-x-5'>
                                 <button className='w-8 h-8 shadow-lg flex justify-center items-center rounded-full text-black cursor-pointer active:shadow-none transition-shadow'>
