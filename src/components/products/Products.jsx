@@ -2,7 +2,7 @@ import { useState } from "react"
 import ProductList from './Product'
 import { GoHeartFill } from "react-icons/go"
 
-const Products = ({searchTerm}) => {
+const Products = ({searchTerm, addToCart}) => {
     const categories = ['All', 'Mens', 'Womens', 'Kids', 'New Arrivals', 'On Sale']
 
     const [activeTab, setActiveTab] = useState('All')
@@ -52,7 +52,7 @@ const Products = ({searchTerm}) => {
                         }
                         <span className="text-red-600 font-semibold text-lg">${product.price.toFixed(2)}</span>
                     </div>
-                    <button className="bg-blue-600 text-white text-lg py-1.5 w-full cursor-pointer rounded-lg shadow active:bg-blue-700">Add To Cart</button>
+                    <button className="bg-blue-600 text-white text-lg py-1.5 w-full cursor-pointer rounded-lg shadow active:bg-blue-700" onClick={() =>addToCart(product)}>Add To Cart</button>
                 </div>
         </div>
     ))

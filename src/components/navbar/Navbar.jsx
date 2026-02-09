@@ -4,7 +4,7 @@ import logo from '../../assets/logo.png'
 import { GoHeartFill } from 'react-icons/go'
 import { HiShoppingBag } from 'react-icons/hi2'
 
-const Navbar = ({handleSearchScroll, setSearchTerm}) => {
+const Navbar = ({handleSearchScroll, setSearchTerm, handlePanel}) => {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -53,14 +53,14 @@ const Navbar = ({handleSearchScroll, setSearchTerm}) => {
           </div>
 
           {/* Icons */}
-          <button className='text-2xl text-zinc-800 relative'>
+          <button className='text-2xl text-zinc-800 relative' onClick={() => handlePanel('wishlist')}>
             <GoHeartFill />
             <span className='flex justify-center items-center bg-red-600 w-5 h-5 text-white rounded-full text-xs absolute top-3 right-3 border border-white'>
               1
             </span>
           </button>
 
-          <button className='text-2xl text-zinc-800 relative'>
+          <button className='text-2xl text-zinc-800 relative' onClick={() => handlePanel('cart')}>
             <HiShoppingBag />
             <span className='flex justify-center items-center bg-red-600 w-5 h-5 text-white rounded-full text-xs absolute top-3 right-3 border border-white'>
               1
