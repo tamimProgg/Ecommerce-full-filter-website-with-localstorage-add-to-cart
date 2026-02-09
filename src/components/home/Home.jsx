@@ -24,7 +24,21 @@ const Home = () => {
     ))
   }
 
+  
+
   const handleClosePanel = () => setActivePanel(null)
+
+  const removeCart = (item) => {
+    setCart(cart.filter(product => product.id !== item.id))
+  }
+
+  const increaseQuantity = (product) => {
+    setCart(cart.map(item => item.id === product.id ? {...item, quantity: item.quantity + 1} : item))
+  }
+
+  const decreaseQuantity = (product) => {
+    setCart(cart.map(item => item.id === product.id ? {...item, quantity: item.quantity - 1} : item))
+  }
 
   const addToCart = (product) => {
     const alreadyAdded = cart.find(item => item.id === product.id)
@@ -32,14 +46,14 @@ const Home = () => {
       alert('Items is already in the cart')
       return
     }
-    setCart([...cart, product])
+    setCart([...cart, {...product, quantity: 1}])
   }
   return (
     <div>
         <Navbar handleSearchScroll = {handleSearchScroll} setSearchTerm = {setSearchTerm} handlePanel = {handlePanel}/>
         <Banner />
         <Products searchTerm = {searchTerm} addToCart = {addToCart} />
-        <Cart activePanel={activePanel} handleClosePanel= {handleClosePanel} cart = {cart}/>
+        <Cart activePanel={activePanel} handleClosePanel= {handleClosePanel} cart = {cart} removeCart = {removeCart} increaseQuantity = {increaseQuantity} decreaseQuantity = {decreaseQuantity} />
         <Wishlist activePanel = {activePanel} handleClosePanel= {handleClosePanel}/>
     </div>
   )
