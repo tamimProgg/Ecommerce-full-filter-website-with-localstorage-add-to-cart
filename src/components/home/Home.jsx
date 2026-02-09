@@ -27,6 +27,11 @@ const Home = () => {
   const handleClosePanel = () => setActivePanel(null)
 
   const addToCart = (product) => {
+    const alreadyAdded = cart.find(item => item.id === product.id)
+    if(alreadyAdded){
+      alert('Items is already in the cart')
+      return
+    }
     setCart([...cart, product])
   }
   return (
