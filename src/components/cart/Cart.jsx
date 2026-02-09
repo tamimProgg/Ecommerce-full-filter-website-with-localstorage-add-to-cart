@@ -19,7 +19,7 @@ const Cart = ({activePanel, handleClosePanel, cart}) => {
                     <img src= {product.image} alt="" />
                 </div>
 
-                {/* Product Details */}
+                
                 <div className='flex-1'>
                     <div className='flex justify-between border-b border-gray-300 pb-2'>
                         <h4 className='font-semibold text-zinc-800 text-lg'>{product.name}</h4>
