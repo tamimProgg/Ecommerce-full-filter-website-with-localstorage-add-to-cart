@@ -1,7 +1,7 @@
 import { FaMinus, FaPlus, FaTrash } from 'react-icons/fa'
 import Jeans from '../../assets/jeans.png'
 
-const Cart = ({activePanel, handleClosePanel, cart, removeCart, increaseQuantity, decreaseQuantity}) => {
+const Cart = ({activePanel, handleClosePanel, cart, removeCart, increaseQuantity, decreaseQuantity, subTotal, totalFees, shippingFees, setCheckout}) => {
   return (
 <div className={`flex flex-col justify-between gap-5 shadow-lg fixed bg-gray-200 top-0 z-60 w-md right-0 bottom-0 py-7 left-auto px-10 transform transition-transform duration-300 ${activePanel === 'cart' ? 'translate-x-0' : 'translate-x-full'}`} >
         <div>
@@ -45,21 +45,21 @@ const Cart = ({activePanel, handleClosePanel, cart, removeCart, increaseQuantity
         <div className="space-y-4">
             <div className="flex justify-between pb-1 border-b border-gray-300">
             <span className="text-gray-600 font-semibold text-xl">Subtotal</span>
-            <span className="text-gray-600 font-semibold text-xl">$00.00</span>
+            <span className="text-gray-600 font-semibold text-xl">${subTotal.toFixed(2)}</span>
         </div>
             <div className="flex justify-between pb-1 border-b border-gray-300">
             <span className="text-gray-600 font-semibold text-xl">Shippings & Handlings</span>
-            <span className="text-gray-600 font-semibold text-xl">$00.00</span>
+            <span className="text-gray-600 font-semibold text-xl">${shippingFees.toFixed(2)}</span>
         </div>
             <div className="flex justify-between pb-1 border-b border-gray-300">
             <span className="text-blue-600 font-bold text-xl">Order Total</span>
-            <span className="text-blue-600 font-bold text-xl">$00.00</span>
+            <span className="text-blue-600 font-bold text-xl">${totalFees.toFixed(2)}</span>
         </div>
         </div>
 
         <div className="flex gap-x-2 mt-5">
             <button className="bg-red-600 text-gray-100 flex-1 py-3 cursor-pointer rounded shadow hover:bg-red-800 transition-colors" onClick={handleClosePanel}>Close</button>
-            <button className={` text-gray-100 flex-1 py-3 rounded   ${cart.length === 0 ? 'bg-gray-300 text-gray-900 cursor-not-allowed' : 'bg-blue-600 shadow cursor-pointer text-white hover:bg-blue-800 transition-colors'}`} disabled= {cart.length === 0} >CheckOut</button>
+            <button className={` text-gray-100 flex-1 py-3 rounded   ${cart.length === 0 ? 'bg-gray-300 text-gray-900 cursor-not-allowed' : 'bg-blue-600 shadow cursor-pointer text-white hover:bg-blue-800 transition-colors'}`} disabled= {cart.length === 0} onClick={() => setCheckout(true)} >CheckOut</button>
         </div>
     </div>
   )

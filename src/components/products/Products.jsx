@@ -2,7 +2,7 @@ import { useState } from "react"
 import ProductList from './Product'
 import { GoHeartFill } from "react-icons/go"
 
-const Products = ({searchTerm, addToCart}) => {
+const Products = ({searchTerm, addToCart, addToWishList}) => {
     const categories = ['All', 'Mens', 'Womens', 'Kids', 'New Arrivals', 'On Sale']
 
     const [activeTab, setActiveTab] = useState('All')
@@ -23,7 +23,7 @@ const Products = ({searchTerm, addToCart}) => {
         //Card
         <div key={product.id} className="bg-zinc-100 rounded p-3 shadow">
             <div className="flex justify-between items-center py-1.5">
-                <button className="text-3xl text-zinc-300">
+                <button className="text-3xl text-zinc-300" onClick={() => addToWishList(product)}>
                     <GoHeartFill />
                 </button>
                <div>

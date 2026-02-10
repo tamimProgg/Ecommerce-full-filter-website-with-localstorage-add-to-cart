@@ -4,11 +4,16 @@ import Navbar from "../navbar/Navbar"
 import Products from "../products/Products"
 import Cart from "../cart/Cart"
 import Wishlist from "../wishlist/Wishlist"
+import Checkout from "../checkout/Checkout"
+import OrderPlaced from "../orderPlaced/OrderPlaced"
 
 const Home = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [activePanel, setActivePanel] = useState(null)
   const [cart, setCart] = useState([])
+  const [checkout, setCheckout] = useState(false)
+  const [orederPlaced, setOrderPlaced] = useState(false)
+  const [wishList, setWishList] = useState([])
 
   const handleSearchScroll = () => {
     const section = document.getElementById('product-section')
@@ -17,6 +22,12 @@ const Home = () => {
       section.scrollIntoView({behavior: 'smooth'})
     }
   }
+
+  const subTotal = cart.reduce((acc, item) => acc + item.price * item.quantity ,0)
+
+  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0)
+  const shippingFees = totalItems * 2
+  const totalFees = subTotal + shippingFees
 
   const handlePanel = (tabsName) => {
     setActivePanel((prev) => (
@@ -37,24 +48,46 @@ const Home = () => {
   }
 
   const decreaseQuantity = (product) => {
-    setCart(cart.map(item => item.id === product.id ? {...item, quantity: item.quantity - 1} : item))
+    setCart(cart.map(item => item.id === product.id && item.quantity > 1 ? {...item, quantity: item.quantity - 1} : item))
   }
 
   const addToCart = (product) => {
-    const alreadyAdded = cart.find(item => item.id === product.id)
+    const alreadyAdded = cart.find(item => item.id === product.id )
     if(alreadyAdded){
       alert('Items is already in the cart')
       return
     }
     setCart([...cart, {...product, quantity: 1}])
   }
+
+  const addToWishList = (product) => {
+    // const alreadyAdded = wishList.find(item => item.id === product.id )
+    // if(alreadyAdded){
+    //   alert('Items is already in the WishList')
+    //   return
+    // }
+    setWishList([...wishList, {...product}])
+  }
+
+
   return (
     <div>
-        <Navbar handleSearchScroll = {handleSearchScroll} setSearchTerm = {setSearchTerm} handlePanel = {handlePanel}/>
+        <Navbar handleSearchScroll = {handleSearchScroll} setSearchTerm = {setSearchTerm} handlePanel = {handlePanel} totalItems = {totalItems}/>
         <Banner />
-        <Products searchTerm = {searchTerm} addToCart = {addToCart} />
-        <Cart activePanel={activePanel} handleClosePanel= {handleClosePanel} cart = {cart} removeCart = {removeCart} increaseQuantity = {increaseQuantity} decreaseQuantity = {decreaseQuantity} />
-        <Wishlist activePanel = {activePanel} handleClosePanel= {handleClosePanel}/>
+        <Products searchTerm = {searchTerm} addToCart = {addToCart} addToWishList = {addToWishList} />
+        <Cart activePanel={activePanel} handleClosePanel= {handleClosePanel} cart = {cart} removeCart = {removeCart} increaseQuantity = {increaseQuantity} decreaseQuantity = {decreaseQuantity} subTotal = {subTotal} totalFees = {totalFees} shippingFees = {shippingFees} setCheckout = {setCheckout}  />
+        <Wishlist activePanel = {activePanel} handleClosePanel= {handleClosePanel} wishList = {wishList} />
+        {
+          checkout && 
+          <Checkout cart ={cart} subTotal = {subTotal} shippingFees = {shippingFees} totalFees = {totalFees} setOrderPlaced = {setOrderPlaced} setCheckout = {setCheckout} setCart={setCart} />
+        }
+
+        {
+          orederPlaced &&
+          <OrderPlaced 
+          setOrderPlaced = {setOrderPlaced}
+          />
+        }
     </div>
   )
 }
