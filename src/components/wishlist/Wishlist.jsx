@@ -1,4 +1,4 @@
-const Wishlist = ({activePanel, handleClosePanel, wishList}) => {
+const Wishlist = ({activePanel, handleClosePanel, wishList, addToCart, clearWishList}) => {
     console.log(wishList);
   return (
     <div className={`flex flex-col justify-between gap-5 shadow-lg fixed bg-gray-200 top-0 z-60 w-md right-0 bottom-0 py-7 left-auto px-10 transform transition-transform duration-300 ${activePanel === 'wishlist' ? 'translate-x-0' : 'translate-x-full'}`}>
@@ -36,7 +36,7 @@ const Wishlist = ({activePanel, handleClosePanel, wishList}) => {
                     </div>
                         <div className='flex justify-between items-center py-4'>
                                  
-                                <button className='bg-blue-600 text-white px-4 py-2 rounded shadow active:shadow-none active:bg-blue-800 transition-all cursor-pointer'>Add to Cart</button>
+                                <button className='bg-blue-600 text-white px-4 py-2 rounded shadow active:shadow-none active:bg-blue-800 transition-all cursor-pointer'onClick={() =>addToCart(product)}>Add to Cart</button>
                                
                                 
                         </div>
@@ -51,7 +51,7 @@ const Wishlist = ({activePanel, handleClosePanel, wishList}) => {
     
             <div className="flex gap-x-2 mt-5">
                 <button className="bg-red-600 text-gray-100 flex-1 py-3 cursor-pointer rounded shadow hover:bg-red-800 transition-colors" onClick={handleClosePanel}>Close</button>
-                <button className="bg-blue-600 text-gray-100 flex-1 py-3 cursor-pointer rounded shadow hover:bg-blue-800 transition-colors">Clear All</button>
+                <button className="bg-blue-600 text-gray-100 flex-1 py-3 cursor-pointer rounded shadow hover:bg-blue-800 transition-colors" onClick={clearWishList}>Clear All</button>
             </div>
         </div>
   )

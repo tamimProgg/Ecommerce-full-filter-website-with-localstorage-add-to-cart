@@ -71,15 +71,19 @@ const Home = () => {
   }
 }
 
+const clearWishList = () => {
+  setWishList([])
+}
+
 
 
   return (
     <div>
-        <Navbar handleSearchScroll = {handleSearchScroll} setSearchTerm = {setSearchTerm} handlePanel = {handlePanel} totalItems = {totalItems}/>
+        <Navbar handleSearchScroll = {handleSearchScroll} setSearchTerm = {setSearchTerm} handlePanel = {handlePanel} totalItems = {totalItems} wishList = {wishList}/>
         <Banner />
-        <Products searchTerm = {searchTerm} addToCart = {addToCart} addToWishList = {addToWishList} />
+        <Products searchTerm = {searchTerm} addToCart = {addToCart} addToWishList = {addToWishList} wishList = {wishList} />
         <Cart activePanel={activePanel} handleClosePanel= {handleClosePanel} cart = {cart} removeCart = {removeCart} increaseQuantity = {increaseQuantity} decreaseQuantity = {decreaseQuantity} subTotal = {subTotal} totalFees = {totalFees} shippingFees = {shippingFees} setCheckout = {setCheckout}  />
-        <Wishlist activePanel = {activePanel} handleClosePanel= {handleClosePanel} wishList = {wishList} />
+        <Wishlist activePanel = {activePanel} handleClosePanel= {handleClosePanel} wishList = {wishList} addToCart={addToCart} clearWishList = {clearWishList} />
         {
           checkout && 
           <Checkout cart ={cart} subTotal = {subTotal} shippingFees = {shippingFees} totalFees = {totalFees} setOrderPlaced = {setOrderPlaced} setCheckout = {setCheckout} setCart={setCart} />

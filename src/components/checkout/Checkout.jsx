@@ -38,7 +38,7 @@ const Checkout = ({cart, subTotal, shippingFees,totalFees, setOrderPlaced, setCh
         </div>
 
         <div className="flex gap-x-6">
-            <button className="bg-red-600 px-4 flex-1 py-2 rounded shadow cursor-pointer text-gray-50 transition-colors duration-200 text-lg active:bg-red-700">Close</button>
+            <button className="bg-red-600 px-4 flex-1 py-2 rounded shadow cursor-pointer text-gray-50 transition-colors duration-200 text-lg active:bg-red-700" onClick={() => setCheckout(false)}>Cancel</button>
             <button className="bg-green-600 flex-1 px-4 py-2 rounded shadow cursor-pointer text-gray-100 transition-colors duration-200 active:bg-green-700" onClick={handlePlaceOrder}>Place Order</button>
         </div>
         </div>
