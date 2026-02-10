@@ -14,7 +14,7 @@ const Wishlist = ({activePanel, handleClosePanel, wishList}) => {
   <p className='text-center text-4xl text-gray-500 font-bold'>Your cart is empty</p>
 ) : (
                     wishList.map((product ,index) => (
-                        <div key={product.id} className={`flex items-center gap-5 px-3 py-2 shadow-lg ${index % 2 === 0 ? 'bg-gray-200' : 'bg-gray-50'}`}>
+                        <div key={product.id} className={`flex items-center gap-5 px-3 py-2 shadow-lg ${index % 2 === 0 ? 'bg-gray-100' : 'bg-gray-50'}`}>
                     {/* Product Image */}
                     <div className="w-20 h-20">
                         <img src= {product.image} alt={product.name} />
@@ -24,7 +24,7 @@ const Wishlist = ({activePanel, handleClosePanel, wishList}) => {
                     <div className='flex-1'>
                         <div className='flex justify-between border-b border-gray-300 pb-2'>
                             <h4 className='font-semibold text-zinc-800 text-lg'>{product.name}</h4>
-                            <p>Date:</p>
+                            <p className="text-sm text-gray-600">{product.addDate}</p>
                         </div>
                         <div className={`${product.onSale ? 'mt-1 mb-4 flex items-center justify-between' : 'mt-1 mb-4'} `}>
                         {

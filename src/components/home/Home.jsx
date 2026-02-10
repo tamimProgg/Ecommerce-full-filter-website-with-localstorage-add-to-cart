@@ -60,14 +60,17 @@ const Home = () => {
     setCart([...cart, {...product, quantity: 1}])
   }
 
-  const addToWishList = (product) => {
-    // const alreadyAdded = wishList.find(item => item.id === product.id )
-    // if(alreadyAdded){
-    //   alert('Items is already in the WishList')
-    //   return
-    // }
-    setWishList([...wishList, {...product}])
+ const addToWishList = (product) => {
+  const isWishList = wishList.some(item => item.id === product.id)
+
+  if (isWishList) {
+    setWishList(wishList.filter(item => item.id !== product.id))
+  } else {
+    const addDate = new Date().toLocaleDateString()
+    setWishList([...wishList, { ...product, addDate }])
   }
+}
+
 
 
   return (
